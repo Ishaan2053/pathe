@@ -97,6 +97,28 @@ describe("alias", () => {
         "~win/foo/bar",
       ]);
     });
+
+    it("respects alias targets ending with /", () => {
+      const aliases = { "~": "/root/" };
+      expect(reverseResolveAlias("/root/foo/bar", aliases)).toEqual([
+        "~/foo/bar",
+      ]);
+    });
+
+    it("ignores partial segment matches", () => {
+      const aliases = { "~": "/root" };
+      expect(reverseResolveAlias("/rootfoo/bar", aliases)).toEqual([]);
+    });
+
+    it("sorts matches longest first", () => {
+      const aliases = {
+        "~assets": "/root/some/assets",
+        "~": "/root",
+      };
+      expect(
+        reverseResolveAlias("/root/some/assets/smth.jpg", aliases),
+      ).toEqual(["~/some/assets/smth.jpg", "~assets/smth.jpg"]);
+    });
   });
 });
 
