@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parse } from "../src";
+import { join, parse } from "../src";
 
 describe("parse root detection", () => {
   it("does not treat a drive-letter-like segment in the middle of a relative path as root", () => {
@@ -22,5 +22,16 @@ describe("parse root detection", () => {
   it("returns an empty root for paths without a root", () => {
     expect(parse("file.txt").root).to.equal("");
     expect(parse("").root).to.equal("");
+  });
+});
+
+describe("join separator handling", () => {
+  it("does not add a separator after a root path that already ends with one", () => {
+    expect(join("/", "foo")).to.equal("/foo");
+    expect(join("/", "foo", "bar")).to.equal("/foo/bar");
+  });
+
+  it("does not add a separator before a segment that already starts with one", () => {
+    expect(join("foo", "/bar")).to.equal("foo/bar");
   });
 });
