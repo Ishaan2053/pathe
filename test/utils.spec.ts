@@ -145,3 +145,16 @@ describe("filename", () => {
     });
   }
 });
+
+describe("normalizeAliases with missing values", () => {
+  it("skips aliases without a value instead of throwing", () => {
+    const _aliases = {
+      "@": "/root",
+      foo: undefined,
+      bar: "@/bar",
+    } as unknown as Record<string, string>;
+    const aliases = normalizeAliases(_aliases);
+    expect(aliases.foo).toBeUndefined();
+    expect(aliases.bar).toBe("/root/bar");
+  });
+});
