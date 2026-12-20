@@ -120,6 +120,21 @@ describe("alias", () => {
       ).toEqual(["~/some/assets/smth.jpg", "~assets/smth.jpg"]);
     });
   });
+
+  it("normalizeAliases tolerates undefined alias values", () => {
+    const aliases = {
+      empty: undefined as unknown as string,
+      "~": "/root",
+      foo: "~/foo",
+    };
+    const normalized = normalizeAliases(aliases);
+    expect(normalized).toEqual({
+      empty: undefined,
+      "~": "/root",
+      foo: "/root/foo",
+    });
+    expect(resolveAlias("foo/bar.js", aliases)).toBe("/root/foo/bar.js");
+  });
 });
 
 describe("filename", () => {
