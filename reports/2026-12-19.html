@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=1200">
+<link rel="icon" href="data:,">
+<title>Night Audit, night of 2026-12-19</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e6e9f5; font: 16px/1.5 system-ui, sans-serif; }
+.card { width: 1200px; height: 630px; padding: 56px 64px; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: space-between; background: linear-gradient(135deg, #131a35, #0b1020 70%); }
+.card h1 { margin: 0; font-size: 56px; line-height: 1.1; }
+.card p { margin: 8px 0 0; font-size: 26px; color: #a9b2d3; }
+.card .headline { margin-top: 16px; font-size: 28px; font-weight: 600; line-height: 1.3; color: #e6e9f5; }
+.card .quiet { margin: 0; font-size: 60px; font-weight: 700; color: #e6e9f5; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tile { padding: 24px; border: 1px solid #2b3563; border-radius: 16px; background: #161e3d; }
+.tile b { display: block; font-size: 60px; line-height: 1.1; color: #ffd479; }
+.tile span { display: block; margin-top: 8px; font-size: 21px; line-height: 1.3; color: #c5cce6; }
+main { max-width: 1200px; padding: 32px 64px 64px; }
+table { border-collapse: collapse; }
+th, td { padding: 6px 24px 6px 0; border-bottom: 1px solid #2b3563; text-align: left; vertical-align: top; }
+h2 { margin: 32px 0 8px; color: #ffd479; }
+a { color: #8fb8ff; }
+code, pre { font-family: ui-monospace, monospace; font-size: 14px; background: #161e3d; border-radius: 4px; }
+code { padding: 1px 5px; overflow-wrap: anywhere; }
+pre { padding: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<section class="card">
+<header><h1>Night Audit</h1><p>Night of 2026-12-19</p><p class="headline">8 items need you: 3 pull requests, 5 parked commits.</p></header>
+<div class="tiles">
+<div class="tile"><b>45</b><span>commits audited, 1 agent-written, 11 bot</span></div>
+<div class="tile"><b>130</b><span>of 162 mutants killed, 17 more by new tests</span></div>
+<div class="tile"><b>3</b><span>fixes merged</span></div>
+<div class="tile"><b>0</b><span>suspected bugs, 3 PRs waiting, 8 parked</span></div>
+</div>
+<footer><p>Budget used: 28 minutes, 162 mutants, 13 Tirion runs</p>
+<p>Your agents ship all day. This checks their work all night.</p></footer>
+</section>
+<main>
+<h2>Needs you</h2>
+<p>A parked commit is one that Night Audit gave up on and did not finish.</p>
+<ul>
+<li>Pull request waiting: <a href="https://github.com/Ishaan2053/pathe/pull/4">#4</a> tests for <code>5f64b89</code>: <code>the commit is parked</code>; repair: <code>one repair was tried: Tirion changed nothing: Our change didn&#39;t cause this CI failure, so I changed nothing.
+
+**Evidence:**
+- `git diff 5f64b89 HEAD --stat` shows the PR only touches `test/utils.spec.ts`, which gets 15 new lines (the one test added earlier). No source files are changed.
+- CI fails at the `pnpm build` step, with TypeScript error</code>; second agent: <code>approved: the reviewer found no flaw (of the version before the repair)</code>; parked: <code>CI is not green (one repair was tried: Tirion changed nothing: Our change didn&#39;t cause this CI failure, so I changed nothing.
+
+**Evidence:**
+- `git diff 5f64b89 HEAD --stat` shows the PR only touches `test/utils.spec.ts`, which gets 15 new lines (the one test added earlier). No source files are changed.
+- CI fails at the `pnpm build` step, with TypeScript error)</code></li>
+<li>Pull request waiting: <a href="https://github.com/Ishaan2053/pathe/pull/5">#5</a> tests for <code>bfa6357</code>: <code>the commit is parked</code>; repair: <code>one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db</code>; second agent: <code>approved: the reviewer found no flaw (of the version before the repair)</code>; parked: <code>CI is not green (one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db)</code></li>
+<li>Pull request waiting: <a href="https://github.com/Ishaan2053/pathe/pull/6">#6</a> tests for <code>83dfb7d</code>: <code>the commit is parked</code>; repair: <code>one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db</code>; second agent: <code>approved: the reviewer found no flaw (of the version before the repair)</code>; parked: <code>CI is not green (one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db)</code></li>
+<li>Parked: <code>ac7258b</code> gatekeeper: <code>Tirion changed existing tests: test/path.test.ts: vi.stubGlobal(&quot;process&quot;, undefined);</code></li>
+<li>Parked: <code>68d10de</code> gatekeeper: <code>Tirion changed existing tests: test/index.spec.ts: vi.stubGlobal(&quot;process&quot;, proc);, test/index.spec.ts: vi.stubGlobal(&quot;process&quot;, original);</code></li>
+<li>Parked: <code>a4679a9</code> analyst: <code>SonarQube did not analyse a4679a9 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+<li>Parked: <code>5a5913f</code> analyst: <code>SonarQube did not analyse 20a9c65 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+<li>Parked: <code>e3d7948</code> analyst: <code>SonarQube did not analyse 20a9c65 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+</ul>
+<table>
+<tr><th>Commits audited</th><td>45 (33 human, 1 agent-written, 11 bot)</td></tr>
+<tr><th>Mutants</th><td>162 generated, 130 killed, 32 survived</td></tr>
+<tr><th>New tests</th><td>6 pull requests, 3 merged, killing 17 surviving mutants</td></tr>
+<tr><th>SonarQube issues</th><td>0 found, 0 fixed and confirmed closed by SonarQube, 0 waiting</td></tr>
+<tr><th>Pull requests waiting</th><td>3</td></tr>
+<tr><th>Suspected bugs</th><td>0</td></tr>
+<tr><th>Commits parked</th><td>8</td></tr>
+<tr><th>Budget used</th><td>28 minutes, 162 mutants, 13 Tirion runs</td></tr>
+<tr><th>Time used</th><td>working 28 min, waiting 1 h 43 min</td></tr>
+<tr><th>Omega</th><td>30 agent runs, 39 model calls, 176k tokens, 0 used fixed rules</td></tr>
+</table>
+<h2>Merged</h2>
+<ul>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/1">#1</a> tests for <code>943e1b3</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/2">#2</a> tests for <code>360765a</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/3">#3</a> tests for <code>157a5f2</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+</ul>
+<h2>Evidence</h2>
+<p>For each fix, what the ledger has, from the finding to the decision. What it does not have reads not recorded.</p>
+<ul>
+<li><code>943e1b3</code> tests: survivors <code>src/path.ts:263</code>, <code>src/path.ts:18</code> -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>943e1b3-fixer</code> -&gt; Tirion <code>sess_fa0987387ac78288</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/1">#1</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>ac7258b</code> tests: survivors <code>src/path.ts:32</code> +3 more -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>ac7258b-fixer</code> -&gt; Tirion <code>sess_6c4ef8652089d3a5</code> -&gt; parked: <code>Tirion changed existing tests: test/path.test.ts: vi.stubGlobal(&quot;process&quot;, undefined);</code></li>
+<li><code>360765a</code> tests: survivors <code>src/path.ts:88</code>, <code>src/path.ts:88</code> -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>360765a-fixer</code> -&gt; Tirion <code>sess_58d00b1b629da864</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/2">#2</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>157a5f2</code> tests: survivors <code>src/utils.ts:97</code> +5 more -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>157a5f2-fixer</code> -&gt; Tirion <code>sess_9c07b0a8b3b0044a</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/3">#3</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>68d10de</code> tests: survivors <code>src/index.ts:13</code> +3 more -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>68d10de-fixer</code> -&gt; Tirion <code>sess_08b16ae9962522e5</code> -&gt; parked: <code>Tirion changed existing tests: test/index.spec.ts: vi.stubGlobal(&quot;process&quot;, proc);, test/index.spec.ts: vi.stubGlobal(&quot;process&quot;, original);</code></li>
+<li><code>5f64b89</code> tests: survivor <code>src/utils.ts:36</code> -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>5f64b89-fixer</code> -&gt; Tirion <code>sess_273a4076f181bcd9</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/4">#4</a> -&gt; repair brief: model -&gt; one repair tried -&gt; CI failed: <code>ci</code> -&gt; gate not asked -&gt; parked: <code>CI is not green (one repair was tried: Tirion changed nothing: Our change didn&#39;t cause this CI failure, so I changed nothing.
+
+**Evidence:**
+- `git diff 5f64b89 HEAD --stat` shows the PR only touches `test/utils.spec.ts`, which gets 15 new lines (the one test added earlier). No source files are changed.
+- CI fails at the `pnpm build` step, with TypeScript error)</code></li>
+<li><code>bfa6357</code> tests: survivors <code>src/_path.ts:105</code>, <code>src/_path.ts:241</code>, <code>src/utils.ts:35</code> -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>bfa6357-fixer</code> -&gt; Tirion <code>sess_afef1ef661bb1c0a</code>, <code>sess_3f18af14a000e883</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/5">#5</a> -&gt; repair brief: model -&gt; one repair tried -&gt; CI failed: <code>ci</code> -&gt; gate not asked -&gt; parked: <code>CI is not green (one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db)</code></li>
+<li><code>83dfb7d</code> tests: survivors <code>src/_internal.ts:17</code> +9 more -&gt; SonarQube MCP: 0 calls -&gt; Omega step <code>83dfb7d-fixer</code> -&gt; Tirion <code>sess_059cddb31e69ba4c</code>, <code>sess_382683bb0d40b602</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/6">#6</a> -&gt; repair brief: model -&gt; one repair tried -&gt; CI failed: <code>ci</code> -&gt; gate not asked -&gt; parked: <code>CI is not green (one repair was tried: Tirion changed files that are not tests: .pnpm-store/v11/index.db)</code></li>
+<li><code>a4679a9</code>: parked at analyst: <code>SonarQube did not analyse a4679a9 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+<li><code>5a5913f</code>: parked at analyst: <code>SonarQube did not analyse 20a9c65 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+<li><code>e3d7948</code>: parked at analyst: <code>SonarQube did not analyse 20a9c65 on branch main in time: the latest analysis is of 83dfb7d</code></li>
+<li>34 commits: nothing found</li>
+</ul>
+<h2>Surviving mutants</h2>
+<p>No test notices these changes. Each line says why the mutant is left. A verdict of equivalence is shown only when the triage agent gave one, and it is an opinion. That Tirion tried and failed to kill a mutant does not prove that it is equivalent to the original code.</p>
+<ul>
+<li><code>src/index.ts:13</code> <code>ConditionalExpression</code> replaced with <code>false</code> in <code>68d10de</code>: Tirion could not kill it</li>
+<li><code>src/_path.ts:105</code> <code>ArithmeticOperator</code> replaced with <code>arguments_.length + 1</code> in <code>bfa6357</code>: likely equivalent (the triage agent&#39;s opinion): <code>Starting at length+1 reads arguments_[length] which is undefined; skipped by empty check, so likely behaves the same. Only an extra iteration; effectively unobservable.</code>; Tirion tried 1 time and could not kill it</li>
+<li><code>src/path.ts:263</code> <code>OptionalChaining</code> replaced with <code>_PATH_ROOT_RE.exec(p)?.[0].replace</code> in <code>943e1b3</code>: likely equivalent (the triage agent&#39;s opinion): <code>If exec returns a match, [0] is always a string, so the extra ?. after [0] changes nothing. A null result is already handled by the earlier ?., which short-circuits the whole chain.</code>; Tirion tried 1 time and could not kill it</li>
+<li><code>src/path.ts:32</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>ac7258b</code>: Tirion could not kill it</li>
+<li><code>src/path.ts:32</code> <code>ConditionalExpression</code> replaced with <code>false</code> in <code>ac7258b</code>: Tirion could not kill it</li>
+<li><code>src/path.ts:32</code> <code>OptionalChaining</code> replaced with <code>globalThis.process.platform</code> in <code>ac7258b</code>: likely equivalent (the triage agent&#39;s opinion): <code>Removing ?. only matters when globalThis.process is undefined (non-Node runtimes). Under Node tests it behaves identically.</code>; Tirion could not kill it</li>
+<li><code>src/path.ts:32</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>ac7258b</code>: Tirion could not kill it</li>
+<li><code>src/index.ts:13</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>68d10de</code>: Tirion could not kill it</li>
+<li><code>src/index.ts:13</code> <code>OptionalChaining</code> replaced with <code>globalThis.process.platform</code> in <code>68d10de</code>: Tirion could not kill it</li>
+<li><code>src/index.ts:13</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>68d10de</code>: Tirion could not kill it</li>
+<li><code>src/_path.ts:241</code> <code>StringLiteral</code> replaced with <code>&quot;Stryker was here!&quot;</code> in <code>bfa6357</code>: Tirion tried 2 times and could not kill it</li>
+<li><code>src/_internal.ts:8</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>83dfb7d</code>: likely equivalent (the triage agent&#39;s opinion): <code>The includes check is only an optimization; replace is a no-op without backslashes, so output is identical.</code>; Tirion tried 1 time and could not kill it</li>
+<li><code>src/_internal.ts:8</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>83dfb7d</code>: likely equivalent (the triage agent&#39;s opinion): <code>includes(&#39;&#39;) is always true, so replace always runs; replace is a no-op without backslashes. Output is identical.</code>; Tirion tried 1 time and could not kill it</li>
+<li><code>src/_internal.ts:16</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>83dfb7d</code>: Tirion tried 2 times and could not kill it</li>
+<li><code>src/_internal.ts:16</code> <code>StringLiteral</code> replaced with <code>&quot;&quot;</code> in <code>83dfb7d</code>: Tirion tried 2 times and could not kill it</li>
+</ul>
+<h2>Analyst brief</h2>
+<p>The advice that the Analyst&#39;s agent gave Tirion for each commit, and who wrote it.</p>
+<ul>
+<li><code>75faa42</code>: model: <code>No Sonar issues reported for src/utils.ts and no duplication found. Coverage data could not be retrieved (tool error), so test gaps are unknown. Nothing needs fixing based on the available data.</code></li>
+<li><code>76d2025</code>: model: <code>No issues were reported for this commit, and no coverage or duplication data was provided. Changes are in src/index.ts (lines 1-4, 7-16). There is nothing to fix unless you spot a regression yourself.</code></li>
+<li><code>943e1b3</code>: model: <code>No Sonar issues were reported for this commit. The only changes are in src/path.ts (lines 18 and 262-263). The coverage and duplication tools were unavailable, so I can&#39;t say anything about test gaps or duplication.</code></li>
+<li><code>ac7258b</code>: model: <code>No issues reported for this commit and no duplication found in src/path.ts. Nothing needs fixing. Coverage was not checked, so no test gaps are reported.</code></li>
+<li><code>87fc42a</code>: model: <code>No Sonar issues were given for this commit (src/index.ts, src/path.ts). Coverage and duplication data could not be retrieved, so no test gaps or duplication are reported.</code></li>
+<li><code>360765a</code>: model: <code>No issues were reported for this commit. The duplication check on src/path.ts found nothing. I did not run a coverage check, so I can&#39;t report any test gaps.</code></li>
+<li><code>157a5f2</code>: model: <code>No Sonar issues were given for src/utils.ts (lines 77-107 changed). The coverage and duplication tools were unavailable, so I can&#39;t report test gaps or duplication. Review the change by hand and add tests for it.</code></li>
+<li><code>68d10de</code>: model: <code>No issues were reported for this commit. The coverage tool was unavailable, so coverage and duplication are unchecked. Changes are mainly in src/index.ts, plus one line in src/utils.ts.</code></li>
+<li><code>02bec87</code>: model: <code>No Sonar issues were given for this commit. Duplication check on src/_path.ts found nothing. The coverage lookup failed with a validation error, so coverage of the changed lines 253-256 is unknown.</code></li>
+<li><code>c1cae15</code>: model: <code>No Sonar issues were reported for this commit. The coverage tool failed with a validation error, so there is no coverage data for src/index.ts. No duplication data was fetched either. Nothing needs fixing from the tools.</code></li>
+<li><code>5f64b89</code>: model: <code>No issues were reported for this commit, so no fixes are needed. I did not run coverage or duplication checks, so I can&#39;t name untested lines or duplicated code.</code></li>
+<li><code>ddf2761</code>: model: <code>No Sonar issues were reported for this commit. Changes are in src/_path.ts (lines 19 and 218). The coverage tool failed, so coverage is unknown. No action is needed beyond a manual check of those two lines.</code></li>
+<li><code>bfa6357</code>: model: <code>No issues were reported for this commit, so there is nothing to fix. I ran no coverage or duplication tools, so I can&#39;t report test gaps or duplication.</code></li>
+<li><code>83dfb7d</code>: model: <code>No Sonar issues were reported for this commit. The only changed file is src/_internal.ts (lines 6-22). The coverage and duplication tools were unavailable, so I can&#39;t say whether those lines are tested or duplicated.</code></li>
+</ul>
+<h2>Agents</h2>
+<p>Who answered for each agent of Omega: a model, or the fixed rules when there was no answer. An agent that was not needed for a commit is not counted. Guardrail blocks are runs that Omega&#39;s no-secrets guardrail refused; the fixed rules decided those too.</p>
+<table>
+<tr><th>Agent</th><th>Commits</th><th>Model</th><th>Fixed rules</th><th>Guardrail blocks</th><th>Calls</th><th>Tokens</th><th>Last reason for fixed rules</th></tr>
+<tr><td>analyst</td><td>14</td><td>14</td><td>0</td><td>0</td><td>23</td><td>96k</td><td></td></tr>
+<tr><td>triage</td><td>7</td><td>7</td><td>0</td><td>0</td><td>7</td><td>28k</td><td></td></tr>
+<tr><td>reviewer</td><td>6</td><td>6</td><td>0</td><td>0</td><td>6</td><td>28k</td><td></td></tr>
+<tr><td>repair-brief</td><td>3</td><td>3</td><td>0</td><td>0</td><td>3</td><td>25k</td><td></td></tr>
+</table>
+<h2>Commits</h2>
+<ul>
+<li><code>7b60548</code> (agent) <code>Night Audit: merge all fixes that pass CI and the quality gate on this demo fork</code></li>
+<li><code>75faa42</code> (human) <code>fix(utils/filename): handle files beginning with a period or without ext (#185)</code></li>
+<li><code>97a9cc8</code> (human) <code>build: update exports (#164)</code></li>
+<li><code>76d2025</code> (human) <code>feat: add `posix` and `win32` exports to match `node:path` (#193)</code></li>
+<li><code>943e1b3</code> (human) <code>fix(parse)!: fix root handling to be consistent with node (#194)</code></li>
+<li><code>ac7258b</code> (human) <code>feat!: set `delimiter` to `;` in windows (#176)</code></li>
+<li><code>afb5a80</code> (human) <code>test: add additional tests for `extname` (#186)</code></li>
+<li><code>87fc42a</code> (human) <code>feat: add `matchesGlob` export (#195)</code></li>
+<li><code>360765a</code> (human) <code>fix(join)!: preserve normalized unc paths (#196)</code></li>
+<li><code>157a5f2</code> (human) <code>feat(utils): add `reverseResolveAlias` util (#173)</code></li>
+<li><code>bfcc116</code> (human) <code>chore: update readme</code></li>
+<li><code>caa90b9</code> (human) <code>chore: update readme</code></li>
+<li><code>81aeb91</code> (human) <code>chore(release): v2.0.0</code></li>
+<li><code>f58103f</code> (bot) <code>chore(deps): update all non-major dependencies (#169)</code></li>
+<li><code>68d10de</code> (human) <code>fix: mixed `posix`/`win32` namespaces (#197)</code></li>
+<li><code>e771c3a</code> (human) <code>chore(release): v2.0.1</code></li>
+<li><code>02bec87</code> (human) <code>fix(format): allow calls with partial arguments (#198)</code></li>
+<li><code>c1cae15</code> (human) <code>fix: use `node:path` export types (#199)</code></li>
+<li><code>5f64b89</code> (human) <code>chore: enable strict typescript compilation (#200)</code></li>
+<li><code>9ae3a9d</code> (human) <code>chore: update deps</code></li>
+<li><code>ddf2761</code> (human) <code>fix(extname): handle inputs ending with dot (#203)</code></li>
+<li><code>48296c0</code> (human) <code>chore(release): v2.0.2</code></li>
+<li><code>92427b3</code> (bot) <code>chore(deps): update all non-major dependencies (#201)</code></li>
+<li><code>2044465</code> (bot) <code>chore(deps): update devdependency eslint to ^9.19.0 (#205)</code></li>
+<li><code>ae93bc4</code> (bot) <code>chore(deps): update devdependency @types/node to ^22.13.0 (#206)</code></li>
+<li><code>1e5aa0b</code> (human) <code>chore: update deps</code></li>
+<li><code>162161b</code> (human) <code>build: fix `matchesGlob` import</code></li>
+<li><code>702cd39</code> (human) <code>chore: fix ci</code></li>
+<li><code>23ba521</code> (human) <code>chore(release): v2.0.3</code></li>
+<li><code>63e1743</code> (human) <code>docs: add note about browser support (#212)</code></li>
+<li><code>16284bb</code> (bot) <code>chore(deps): update all non-major dependencies (#213)</code></li>
+<li><code>5b665cd</code> (bot) <code>chore(deps): update all non-major dependencies (#214)</code></li>
+<li><code>00c43cb</code> (bot) <code>chore(deps): update all non-major dependencies (#215)</code></li>
+<li><code>5abf2a8</code> (bot) <code>chore(deps): update all non-major dependencies (#216)</code></li>
+<li><code>2d57be1</code> (bot) <code>chore(deps): update all non-major dependencies (#219)</code></li>
+<li><code>125b929</code> (human) <code>chore: update repo</code></li>
+<li><code>bfa6357</code> (human) <code>chore: lint</code></li>
+<li><code>3a0a963</code> (bot) <code>chore(deps): update github-actions (major) (#230)</code></li>
+<li><code>686f35d</code> (human) <code>chore: fix tsconfig</code></li>
+<li><code>83dfb7d</code> (human) <code>perf: fast-path normalized paths (#237)</code></li>
+<li><code>a4679a9</code> (human) <code>fix!: align dirname/parse/extname with node for consecutive &amp; trailing slashes (#241)</code></li>
+<li><code>89f5593</code> (human) <code>build!: esm-only dist</code></li>
+<li><code>5a5913f</code> (human) <code>refactor!: built-in glob matcher (#243)</code></li>
+<li><code>e3d7948</code> (human) <code>fix(resolve): preserve UNC prefix (#245) (#246)</code></li>
+<li><code>20a9c65</code> (bot) <code>chore(deps): update all non-major dependencies (#244)</code></li>
+</ul>
+</main>
+<footer class="provenance" style="padding: 0 64px 32px; font-size: 12px; color: #a9b2d3;"><small>Night Audit 0.1.0 (c4315d1) · Tirion 0.5.0.983 · Omega 1.4.0 · agents: claude-plan (sonnet)</small></footer>
+</body>
+</html>
