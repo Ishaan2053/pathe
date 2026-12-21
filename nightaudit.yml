@@ -2,7 +2,7 @@
 repo: Ishaan2053/pathe
 mainBranch: main
 language: typescript # auto | typescript (also JavaScript) | python
-merge: tests-only # tests-only | none | all
+merge: all # tests-only | none | all; all on this demo fork, so SonarQube fixes can merge after CI and the gate
 repair: true # let Tirion repair a red pull request once
 keepAwake: true # keep the machine from sleeping while a run with --hours is active
 scope:
