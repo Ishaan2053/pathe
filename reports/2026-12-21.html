@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=1200">
+<link rel="icon" href="data:,">
+<title>Night Audit, night of 2026-12-21</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e6e9f5; font: 16px/1.5 system-ui, sans-serif; }
+.card { width: 1200px; }
+.card svg { display: block; }
+main { max-width: 1200px; padding: 32px 64px 64px; }
+table { border-collapse: collapse; }
+th, td { padding: 6px 24px 6px 0; border-bottom: 1px solid #2b3563; text-align: left; vertical-align: top; }
+h2 { margin: 32px 0 8px; color: #ffd479; }
+a { color: #8fb8ff; }
+code, pre { font-family: ui-monospace, monospace; font-size: 14px; background: #161e3d; border-radius: 4px; }
+code { padding: 1px 5px; overflow-wrap: anywhere; }
+pre { padding: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<section class="card">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'DejaVu Sans', Helvetica, Arial, sans-serif">
+<rect width="1200" height="630" fill="#0e1428"/>
+<text x="64" y="112" font-size="44" font-weight="700" fill="#e6e9f5">Ishaan2053/pathe</text>
+<text x="64" y="152" font-size="22" font-weight="400" fill="#a9b2d3">Night of 2026-12-21 · ran 1 h 59 min</text>
+<rect x="64" y="184" width="276" height="44" rx="22" fill="#f5a524"/>
+<text x="86" y="214" font-size="22" font-weight="700" fill="#0b1020">2 things need you</text>
+<text x="64" y="340" font-size="112" font-weight="700" fill="#8fb8ff">79% → 84%</text>
+<text x="64" y="390" font-size="22" font-weight="400" fill="#a9b2d3">of mutants caught by the tests</text>
+<rect x="64" y="422" width="1072" height="8" rx="4" fill="#1f2747"/>
+<rect x="64" y="422" width="900" height="8" rx="4" fill="#8fb8ff"/>
+<rect x="909" y="416" width="4" height="20" rx="2" fill="#a9b2d3"/>
+<text x="64" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">6</tspan><tspan fill="#a9b2d3"> commits audited</tspan></text>
+<text x="365" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">2</tspan><tspan fill="#a9b2d3"> test PRs merged</tspan></text>
+<text x="666" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">6</tspan><tspan fill="#a9b2d3"> new SonarQube issues left</tspan></text>
+<text x="1136" y="590" text-anchor="end" font-size="20" font-weight="400" fill="#a9b2d3">Night Audit</text>
+</svg>
+
+</section>
+<main>
+<h2>Needs you</h2>
+<p>A parked commit is one that Night Audit gave up on and did not finish.</p>
+<ul>
+<li>Parked: <code>1f7598d</code> gatekeeper: <code>Tirion stopped (failed): incomplete: recovery_exhausted</code></li>
+<li>Parked: <code>eed6760</code> gatekeeper: <code>Tirion stopped (failed): incomplete: recovery_exhausted; Tirion changed more than the allowed lines: test/glob.spec.ts</code></li>
+</ul>
+<table>
+<tr><th>Commits audited</th><td>6 (4 human, 1 agent-written, 1 bot)</td></tr>
+<tr><th>Mutants</th><td>111 generated, 88 killed, 14 survived, 9 inconclusive</td></tr>
+<tr><th>New tests</th><td>2 pull requests, 2 merged, killing 5 surviving mutants</td></tr>
+<tr><th>SonarQube issues</th><td>6 found, 0 fixed and confirmed closed by SonarQube, 0 waiting</td></tr>
+<tr><th>Pull requests waiting</th><td>0</td></tr>
+<tr><th>Suspected bugs</th><td>0</td></tr>
+<tr><th>Commits parked</th><td>2</td></tr>
+<tr><th>Budget used</th><td>20 minutes, 111 mutants, 6 Tirion runs</td></tr>
+<tr><th>Time used</th><td>working 20 min, waiting 6 min</td></tr>
+<tr><th>Omega</th><td>7 agent runs, 7 model calls, 44k tokens, 0 used fixed rules</td></tr>
+</table>
+<h2>Merged</h2>
+<ul>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/10">#10</a> tests for <code>1f7598d</code>: <code>merged before the commit was parked</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/11">#11</a> tests for <code>9839c67</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+</ul>
+<h2>Evidence</h2>
+<p>For each fix, what the ledger has, from the finding to the decision. What it does not have reads not recorded.</p>
+<ul>
+<li><code>1f7598d</code> tests: survivors <code>src/_path.ts:245</code> +5 more -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>1f7598d-fixer</code> -&gt; Tirion <code>sess_0dfc4a65aa614764</code>, <code>sess_1509f5f15be5f44b</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/10">#10</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>1f7598d</code> SonarQube fix: SonarQube issues <code>src/_path.ts:245</code>, <code>src/_path.ts:284</code> -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>1f7598d-fixer</code> -&gt; Tirion <code>sess_818a0de86265c186</code> -&gt; parked: <code>Tirion stopped (failed): incomplete: recovery_exhausted</code></li>
+<li><code>eed6760</code> tests: survivors <code>src/_glob.ts:41</code> +6 more -&gt; SonarQube MCP: 3 calls -&gt; Omega step <code>eed6760-fixer</code> -&gt; Tirion <code>sess_648fb6356ef570ec</code> -&gt; parked: <code>Tirion stopped (failed): incomplete: recovery_exhausted</code></li>
+<li><code>eed6760</code> SonarQube fix: SonarQube issues <code>src/_glob.ts:318</code> +3 more -&gt; SonarQube MCP: 3 calls -&gt; Omega step <code>eed6760-fixer</code> -&gt; Tirion <code>sess_63e386a5f3f6ad5b</code> -&gt; parked: <code>Tirion changed more than the allowed lines: test/glob.spec.ts</code></li>
+<li><code>9839c67</code> tests: survivor <code>src/_path.ts:106</code> -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>9839c67-fixer</code> -&gt; Tirion <code>sess_6232bcce812808f7</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/11">#11</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li>3 commits: nothing found</li>
+</ul>
+<h2>Surviving mutants</h2>
+<p>No test notices these changes. Each line says why the mutant is left. A verdict of equivalence is shown only when the triage agent gave one, and it is an opinion. That Tirion tried and failed to kill a mutant does not prove that it is equivalent to the original code.</p>
+<ul>
+<li><code>src/_glob.ts:67</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: Tirion could not kill it</li>
+<li><code>src/_glob.ts:67</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: Tirion could not kill it</li>
+<li><code>src/_path.ts:245</code> <code>StringLiteral</code> replaced with <code>&quot;Stryker was here!&quot;</code> in <code>1f7598d</code>: Tirion tried 2 times and could not kill it</li>
+<li><code>src/_path.ts:284</code> <code>StringLiteral</code> replaced with <code>&quot;Stryker was here!&quot;</code> in <code>1f7598d</code>: Tirion tried 2 times and could not kill it</li>
+<li><code>src/_glob.ts:41</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: Tirion could not kill it</li>
+<li><code>src/_glob.ts:52</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: likely equivalent (the triage agent&#39;s opinion): <code>Handler undefined check forced true: typeof undefined isn&#39;t function so output=undefined, and the undefined check prevents push. Behaves the same.</code>; Tirion could not kill it</li>
+<li><code>src/_glob.ts:54</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: Tirion could not kill it</li>
+<li><code>src/_glob.ts:77</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: likely equivalent (the triage agent&#39;s opinion): <code>With undefined handler, output is undefined (handler non-function branch) and the push guard skips it. No behavior change.</code>; Tirion could not kill it</li>
+<li><code>src/_glob.ts:84</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>eed6760</code>: Tirion could not kill it</li>
+</ul>
+<h2>Analyst brief</h2>
+<p>The advice that the Analyst&#39;s agent gave Tirion for each commit, and who wrote it.</p>
+<ul>
+<li><code>1f7598d</code>: model: <code>Two MAJOR regex backtracking issues (S8786) in src/_path.ts, at lines 245 and 284, both in changed code. Simplify each regex to avoid super-linear backtracking and keep behavior. Coverage of the change is complete.</code></li>
+<li><code>eed6760</code>: model: <code>Four S8786 regex backtracking issues in src/_glob.ts (lines 318, 371, 375, 379). Fix them by removing ambiguous adjacent quantifiers. Lines 117, 167, 198 and 463-465 in the same file are uncovered, so add tests there.</code></li>
+<li><code>9839c67</code>: model: <code>No issues reported for this commit. Coverage shows no uncovered or partly covered lines in the changed ranges of src/_path.ts. Nothing needs fixing.</code></li>
+</ul>
+<h2>Agents</h2>
+<p>Who answered for each agent of Omega: a model, or the fixed rules when there was no answer. An agent that was not needed for a commit is not counted. Guardrail blocks are runs that Omega&#39;s no-secrets guardrail refused; the fixed rules decided those too.</p>
+<table>
+<tr><th>Agent</th><th>Commits</th><th>Model</th><th>Fixed rules</th><th>Guardrail blocks</th><th>Calls</th><th>Tokens</th><th>Last reason for fixed rules</th></tr>
+<tr><td>analyst</td><td>3</td><td>3</td><td>0</td><td>0</td><td>3</td><td>24k</td><td></td></tr>
+<tr><td>triage</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>11k</td><td></td></tr>
+<tr><td>reviewer</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>9k</td><td></td></tr>
+<tr><td>repair-brief</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<h2>Limits of this report</h2>
+<ul>
+<li>374 changed lines not mutated: the budget was used up.</li>
+<li>9 mutants without a result: only unstable tests failed, or the tool had an error.</li>
+</ul>
+<h2>Commits</h2>
+<ul>
+<li><code>9937366</code> (agent) <code>Night Audit: 60 minutes per commit on this demo fork</code></li>
+<li><code>1f7598d</code> (human) <code>fix!: align dirname/parse/extname with node for consecutive &amp; trailing slashes (#241)</code></li>
+<li><code>536e00c</code> (human) <code>build!: esm-only dist</code></li>
+<li><code>eed6760</code> (human) <code>refactor!: built-in glob matcher (#243)</code></li>
+<li><code>9839c67</code> (human) <code>fix(resolve): preserve UNC prefix (#245) (#246)</code></li>
+<li><code>89317a6</code> (bot) <code>chore(deps): update all non-major dependencies (#244)</code></li>
+</ul>
+</main>
+<footer class="provenance" style="padding: 0 64px 32px; font-size: 12px; color: #a9b2d3;"><small>Night Audit 0.1.0 (16d0d08) · Tirion 0.5.0.983 · Omega 1.4.0 · agents: claude-plan (sonnet)</small></footer>
+</body>
+</html>
