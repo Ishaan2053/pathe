@@ -13,7 +13,7 @@ sonar:
   organization: ishaan2053
   projectKey: ishaan2053_pathe
 budgets:
-  minutesPerCommit: 25
+  minutesPerCommit: 60 # raised on this demo fork: 1492827 is large, and the SonarQube fix comes after the new tests
   mutantsPerCommit: 80
   maxAttemptsPerMutant: 2
   mutationWorkers: 2
