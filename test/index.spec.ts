@@ -102,6 +102,12 @@ runTest("basename", basename, [
   [String.raw`.\myfile.html`, "myfile.html"],
   [String.raw`.\myfile.html`, ".html", "myfile"],
   [String.raw`.\undefined`, undefined, "undefined"],
+
+  // Single segment without separators
+  ["myfile.html", "myfile.html"],
+  ["myfile.html", ".html", "myfile"],
+  ["foo/", "foo"],
+  [String.raw`foo\\`, "foo"],
 ]);
 
 runTest("dirname", dirname, {
