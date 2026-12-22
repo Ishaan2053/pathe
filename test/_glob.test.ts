@@ -26,4 +26,11 @@ describe("matchGlob", () => {
     expect(matchGlob("{a,b}", "c")).toBe(false);
     expect(matchGlob("{a}", "a")).toBe(true);
   });
+
+  it("combines nested brace alternatives into a single alternation", () => {
+    expect(matchGlob("x{a,{b,c}}y", "xay")).toBe(true);
+    expect(matchGlob("x{a,{b,c}}y", "xcy")).toBe(true);
+    expect(matchGlob("x{a,{b,c}}y", "xabcy")).toBe(false);
+    expect(matchGlob("x{a,{b,c}}y", "xy")).toBe(false);
+  });
 });
