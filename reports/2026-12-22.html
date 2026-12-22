@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=1200">
+<link rel="icon" href="data:,">
+<title>Night Audit, night of 2026-12-22</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e6e9f5; font: 16px/1.5 system-ui, sans-serif; }
+.card { width: 1200px; }
+.card svg { display: block; }
+main { max-width: 1200px; padding: 32px 64px 64px; }
+table { border-collapse: collapse; }
+th, td { padding: 6px 24px 6px 0; border-bottom: 1px solid #2b3563; text-align: left; vertical-align: top; }
+h2 { margin: 32px 0 8px; color: #ffd479; }
+a { color: #8fb8ff; }
+code, pre { font-family: ui-monospace, monospace; font-size: 14px; background: #161e3d; border-radius: 4px; }
+code { padding: 1px 5px; overflow-wrap: anywhere; }
+pre { padding: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<section class="card">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'DejaVu Sans', Helvetica, Arial, sans-serif">
+<rect width="1200" height="630" fill="#0e1428"/>
+<text x="64" y="112" font-size="44" font-weight="700" fill="#e6e9f5">Ishaan2053/pathe</text>
+<text x="64" y="152" font-size="22" font-weight="400" fill="#a9b2d3">Night of 2026-12-22 · ran 1 h 59 min</text>
+<rect x="64" y="184" width="276" height="44" rx="22" fill="#f5a524"/>
+<text x="86" y="214" font-size="22" font-weight="700" fill="#0b1020">3 things need you</text>
+<text x="64" y="340" font-size="112" font-weight="700" fill="#8fb8ff">77% → 82%</text>
+<text x="64" y="390" font-size="22" font-weight="400" fill="#a9b2d3">of mutants caught by the tests</text>
+<rect x="64" y="422" width="1072" height="8" rx="4" fill="#1f2747"/>
+<rect x="64" y="422" width="879" height="8" rx="4" fill="#8fb8ff"/>
+<rect x="887" y="416" width="4" height="20" rx="2" fill="#a9b2d3"/>
+<text x="64" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">6</tspan><tspan fill="#a9b2d3"> commits audited</tspan></text>
+<text x="365" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">3</tspan><tspan fill="#a9b2d3"> test PRs merged</tspan></text>
+<text x="666" y="538" font-size="24"><tspan font-weight="700" fill="#e6e9f5">6</tspan><tspan fill="#a9b2d3"> new SonarQube issues left</tspan></text>
+<text x="1136" y="590" text-anchor="end" font-size="20" font-weight="400" fill="#a9b2d3">Night Audit</text>
+</svg>
+
+</section>
+<main>
+<h2>Needs you</h2>
+<p>A suspected bug is a new test that fails on the current code. It was not edited to pass: please check who is right. A parked commit is one that Night Audit gave up on and did not finish.</p>
+<ul>
+<li>Suspected bug: <code>test/glob.spec.ts: Zeptomatch exploits</code> fails on <code>7960bd8</code>, see <a href="https://github.com/Ishaan2053/pathe/pull/14">#14</a><pre>gh pr checkout https://github.com/Ishaan2053/pathe/pull/14 &amp;&amp; pnpm install &amp;&amp; pnpm exec vitest run test/glob.spec.ts</pre><pre>Error: STACK_TRACE_ERROR
+    at task (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)
+    at Object.&lt;anonymous&gt; (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)
+    at Object.&lt;anonymous&gt; (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)
+    at chain (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)
+    at register (/home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:54:7)
+    at /home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:702:3
+    at /home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:64:5
+    at file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40
+    at runWithSuite (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)
+    at Object.collect (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)</pre></li>
+<li>Suspected bug: <code>test/glob.spec.ts: Zeptomatch fuzz_tests</code> fails on <code>7960bd8</code>, see <a href="https://github.com/Ishaan2053/pathe/pull/14">#14</a><pre>gh pr checkout https://github.com/Ishaan2053/pathe/pull/14 &amp;&amp; pnpm install &amp;&amp; pnpm exec vitest run test/glob.spec.ts</pre><pre>Error: STACK_TRACE_ERROR
+    at task (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)
+    at Object.&lt;anonymous&gt; (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)
+    at Object.&lt;anonymous&gt; (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)
+    at chain (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)
+    at register (/home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:54:7)
+    at /home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:3142:3
+    at /home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/test/glob.spec.ts:64:5
+    at file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40
+    at runWithSuite (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)
+    at Object.collect (file:///home/ishaan/code/forks/pathe/.nightaudit/worktrees/7960bd8-mutator/node_modules/.pnpm/@vitest+runner@4.1.9/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)</pre></li>
+<li>Parked: <code>7960bd8</code> gatekeeper: <code>tests fail or are gone after the fix: test/glob.spec.ts: Zeptomatch exploits, test/glob.spec.ts: Zeptomatch fuzz_tests</code></li>
+</ul>
+<table>
+<tr><th>Commits audited</th><td>6 (4 human, 1 agent-written, 1 bot)</td></tr>
+<tr><th>Mutants</th><td>111 generated, 86 killed, 16 survived, 9 inconclusive</td></tr>
+<tr><th>New tests</th><td>2 pull requests, 2 merged, killing 5 surviving mutants</td></tr>
+<tr><th>SonarQube issues</th><td>6 found, 0 fixed and confirmed closed by SonarQube, 2 waiting</td></tr>
+<tr><th>Pull requests waiting</th><td>0</td></tr>
+<tr><th>Suspected bugs</th><td>2</td></tr>
+<tr><th>Commits parked</th><td>1</td></tr>
+<tr><th>Budget used</th><td>63 minutes, 111 mutants, 7 Tirion runs</td></tr>
+<tr><th>Time used</th><td>working 1 h 3 min, waiting 8 min</td></tr>
+<tr><th>Omega</th><td>8 agent runs, 8 model calls, 44k tokens, 0 used fixed rules</td></tr>
+</table>
+<h2>Merged</h2>
+<ul>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/12">#12</a> tests for <code>97bbc05</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/13">#13</a> SonarQube fix for <code>97bbc05</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+<li><a href="https://github.com/Ishaan2053/pathe/pull/15">#15</a> tests for <code>49e56db</code>: <code>CI and the quality gate passed, and the merge policy is all</code>; second agent: <code>approved: the reviewer found no flaw</code></li>
+</ul>
+<h2>Evidence</h2>
+<p>For each fix, what the ledger has, from the finding to the decision. What it does not have reads not recorded.</p>
+<ul>
+<li><code>97bbc05</code> tests: survivors <code>src/_path.ts:245</code> +5 more -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>97bbc05-fixer</code> -&gt; Tirion <code>sess_7f3d05e6de09b3b4</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/12">#12</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>97bbc05</code> SonarQube fix: SonarQube issues <code>src/_path.ts:245</code>, <code>src/_path.ts:284</code> -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>97bbc05-fixer</code> -&gt; Tirion <code>sess_c21b9b0aba2a2072</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/13">#13</a> -&gt; CI passed -&gt; gate passed -&gt; fix merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li><code>7960bd8</code> tests: survivors <code>src/_glob.ts:41</code> +8 more -&gt; SonarQube MCP: 3 calls -&gt; Omega step <code>7960bd8-fixer</code> -&gt; Tirion <code>sess_24989510960ebfe8</code>, <code>sess_d3f1f46914259151</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/14">#14</a> -&gt; suspected bug, waits for you</li>
+<li><code>7960bd8</code> SonarQube fix: SonarQube issues <code>src/_glob.ts:318</code> +3 more -&gt; SonarQube MCP: 3 calls -&gt; Omega step <code>7960bd8-fixer</code> -&gt; Tirion <code>sess_9af4ed76c4f9e5ee</code> -&gt; parked: <code>tests fail or are gone after the fix: test/glob.spec.ts: Zeptomatch exploits, test/glob.spec.ts: Zeptomatch fuzz_tests</code></li>
+<li><code>49e56db</code> tests: survivor <code>src/_path.ts:106</code> -&gt; SonarQube MCP: 1 call -&gt; Omega step <code>49e56db-fixer</code> -&gt; Tirion <code>sess_cb1ffb660a5533f0</code> -&gt; <a href="https://github.com/Ishaan2053/pathe/pull/15">#15</a> -&gt; CI passed -&gt; gate passed -&gt; merged: <code>CI and the quality gate passed, and the merge policy is all</code></li>
+<li>3 commits: nothing found</li>
+</ul>
+<h2>Surviving mutants</h2>
+<p>No test notices these changes. Each line says why the mutant is left. A verdict of equivalence is shown only when the triage agent gave one, and it is an opinion. That Tirion tried and failed to kill a mutant does not prove that it is equivalent to the original code.</p>
+<ul>
+<li><code>src/_glob.ts:41</code> <code>BlockStatement</code> replaced with <code>{}</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:101</code> <code>BooleanLiteral</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:67</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:67</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_path.ts:245</code> <code>StringLiteral</code> replaced with <code>&quot;Stryker was here!&quot;</code> in <code>97bbc05</code>: Tirion could not kill it on an earlier night, first on 2026-12-22, and did not try again</li>
+<li><code>src/_path.ts:284</code> <code>StringLiteral</code> replaced with <code>&quot;Stryker was here!&quot;</code> in <code>97bbc05</code>: Tirion could not kill it on an earlier night, first on 2026-12-22, and did not try again</li>
+<li><code>src/_glob.ts:41</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:52</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: likely equivalent (the triage agent&#39;s opinion): <code>With handler undefined, the block would call handler(target) and throw... actually typeof not function returns undefined, so no push; effectively equivalent.</code>; undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:54</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:77</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: likely equivalent (the triage agent&#39;s opinion): <code>If handler undefined, output computed would be undefined (non-function branch) so nothing pushed; but typeof undefined !== function returns handler undefined. Equivalent.</code>; undecided: the new test failed on the current code</li>
+<li><code>src/_glob.ts:84</code> <code>ConditionalExpression</code> replaced with <code>true</code> in <code>7960bd8</code>: undecided: the new test failed on the current code</li>
+</ul>
+<h2>Analyst brief</h2>
+<p>The advice that the Analyst&#39;s agent gave Tirion for each commit, and who wrote it.</p>
+<ul>
+<li><code>97bbc05</code>: model: <code>Two S8786 regex backtracking issues in src/_path.ts (lines 245 and 284), both in changed code. Rewrite each regex so adjacent quantifiers can&#39;t overlap, keeping behavior identical.</code></li>
+<li><code>7960bd8</code>: model: <code>Four S8786 regex backtracking issues in src/_glob.ts (lines 318, 371, 375, 379). Rewrite those patterns to remove ambiguous overlapping quantifiers while keeping glob matching behavior identical.</code></li>
+<li><code>49e56db</code>: model: <code>No issues reported for this commit. Coverage of src/_path.ts shows no uncovered or partly covered lines in the changed ranges (103-106, 118, 127-133), so nothing needs repair.</code></li>
+</ul>
+<h2>Agents</h2>
+<p>Who answered for each agent of Omega: a model, or the fixed rules when there was no answer. An agent that was not needed for a commit is not counted. Guardrail blocks are runs that Omega&#39;s no-secrets guardrail refused; the fixed rules decided those too.</p>
+<table>
+<tr><th>Agent</th><th>Commits</th><th>Model</th><th>Fixed rules</th><th>Guardrail blocks</th><th>Calls</th><th>Tokens</th><th>Last reason for fixed rules</th></tr>
+<tr><td>analyst</td><td>3</td><td>3</td><td>0</td><td>0</td><td>3</td><td>19k</td><td></td></tr>
+<tr><td>triage</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>12k</td><td></td></tr>
+<tr><td>reviewer</td><td>2</td><td>3</td><td>0</td><td>0</td><td>3</td><td>14k</td><td></td></tr>
+<tr><td>repair-brief</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<h2>Limits of this report</h2>
+<ul>
+<li>374 changed lines not mutated: the budget was used up.</li>
+<li>9 mutants without a result: only unstable tests failed, or the tool had an error.</li>
+</ul>
+<h2>Commits</h2>
+<ul>
+<li><code>9937366</code> (agent) <code>Night Audit: 60 minutes per commit on this demo fork</code></li>
+<li><code>97bbc05</code> (human) <code>fix!: align dirname/parse/extname with node for consecutive &amp; trailing slashes (#241)</code></li>
+<li><code>1643a33</code> (human) <code>build!: esm-only dist</code></li>
+<li><code>7960bd8</code> (human) <code>refactor!: built-in glob matcher (#243)</code></li>
+<li><code>49e56db</code> (human) <code>fix(resolve): preserve UNC prefix (#245) (#246)</code></li>
+<li><code>6a8e40c</code> (bot) <code>chore(deps): update all non-major dependencies (#244)</code></li>
+</ul>
+</main>
+<footer class="provenance" style="padding: 0 64px 32px; font-size: 12px; color: #a9b2d3;"><small>Night Audit 0.1.0 (267a0f7) · Tirion 0.5.0.983 · Omega 1.4.0 · agents: claude-plan (sonnet)</small></footer>
+</body>
+</html>
