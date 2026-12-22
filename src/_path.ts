@@ -241,8 +241,16 @@ export const relative: typeof path.relative = function (from, to) {
   return [..._from.map(() => ".."), ..._to].join("/");
 };
 
+function _trimTrailingSlashes(p: string): string {
+  let end = p.length;
+  while (end > 0 && p.charCodeAt(end - 1) === 47 /* / */) {
+    end--;
+  }
+  return p.slice(0, end);
+}
+
 export const dirname: typeof path.dirname = function (p) {
-  const segments = normalizeWindowsPath(p).replace(/\/+$/, "").split("/").slice(0, -1);
+  const segments = _trimTrailingSlashes(normalizeWindowsPath(p)).split("/").slice(0, -1);
   if (segments.length === 1 && _DRIVE_LETTER_RE.test(segments[0] as string)) {
     segments[0] += "/";
   }
@@ -281,7 +289,7 @@ export const parse: typeof path.parse = function (p) {
   // Node returns an empty `dir` (not ".") when the path has no directory segment.
   // A purely trailing separator (e.g. "b/") does not count as a directory segment.
   let dir = dirname(p);
-  if (dir === "." && !normalizeWindowsPath(p).replace(/\/+$/, "").includes("/")) {
+  if (dir === "." && !_trimTrailingSlashes(normalizeWindowsPath(p)).includes("/")) {
     dir = "";
   }
   return {
